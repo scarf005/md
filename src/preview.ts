@@ -10,7 +10,7 @@ const getCodeLanguageName = (classList: DOMTokenList) =>
 
 const enableTaskListCheckboxes = (doc: Document) => {
   Array.from(doc.querySelectorAll<HTMLInputElement>(
-    "li > input[type=checkbox][disabled]",
+    "li input[type=checkbox][disabled]",
   ))
     .forEach((input, index) => {
       input.removeAttribute("disabled")
