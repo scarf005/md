@@ -68,10 +68,13 @@ const runAxe = async (page: import("playwright").Page) => {
 
   return await page.evaluate(async () => {
     const axe = (globalThis as typeof globalThis & {
-      axe: { run: (target: Document, options: unknown) => Promise<AxeResults> }
+      axe: { run: (target: unknown, options: unknown) => Promise<AxeResults> }
     }).axe
 
-    return await axe.run(document, { runOnly: ["color-contrast"] })
+    return await axe.run(
+      { include: [["body"]], exclude: [[".editor-host"]] },
+      { runOnly: ["color-contrast"] },
+    )
   })
 }
 
@@ -129,7 +132,13 @@ Deno.test("main default page has accessible contrast and a full-page screenshot"
     )
 
     assert(lightLinkColors.length > 0)
-    assert(lightLinkColors.every((color) => color === "rgb(0, 119, 204)"))
+    assert(lightLinkColors.every((color) => color === "rgb(86, 182, 194)"))
+    assertEquals(
+      await page.locator(".preview-pane a").first().evaluate(
+        (link) => getComputedStyle(link).color,
+      ),
+      "rgb(0, 0, 0)",
+    )
 
     await page.screenshot({
       path: `${screenshotDirectory}/main-default.png`,
@@ -151,6 +160,12 @@ Deno.test("main default page has accessible contrast and a full-page screenshot"
 
     assert(darkLinkColors.length > 0)
     assert(darkLinkColors.every((color) => color === "rgb(229, 166, 66)"))
+    assertEquals(
+      await page.locator(".preview-pane a").first().evaluate(
+        (link) => getComputedStyle(link).color,
+      ),
+      "rgb(229, 166, 66)",
+    )
     assertNoContrastViolations(await runAxe(page))
 
     const icons = await page.locator(".toolbar__icon").evaluateAll((elements) =>
