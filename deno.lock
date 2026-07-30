@@ -16,6 +16,7 @@
     "npm:@lezer/highlight@^1.2.3": "1.2.3",
     "npm:@preact/preset-vite@^2.10.5": "2.10.5_@babel+core@7.29.0_vite@8.0.8_preact@10.29.1",
     "npm:@preact/signals@^2.9.0": "2.9.0_preact@10.29.1",
+    "npm:axe-core@^4.10.2": "4.12.1",
     "npm:jsdom@*": "27.3.0",
     "npm:linkedom@*": "0.18.13",
     "npm:lz-string@*": "1.5.0",
@@ -24,6 +25,8 @@
     "npm:micromark-extension-gfm@3": "3.0.0",
     "npm:micromark@*": "4.0.2",
     "npm:micromark@^4.0.2": "4.0.2",
+    "npm:playwright@1.55.0": "1.55.0",
+    "npm:playwright@^1.55.0": "1.55.0",
     "npm:preact@^10.29.1": "10.29.1",
     "npm:vite@*": "8.0.8",
     "npm:vite@^8.0.8": "8.0.8"
@@ -958,6 +961,9 @@
     "agent-base@7.1.4": {
       "integrity": "sha512-MnA+YT8fwfJPgBx3m60MNqakm30XOkyIoH1y6huTQvC0PwZG7ki8NacLBcrPbNoo8vEZy7Jpuk7+jMO+CUovTQ=="
     },
+    "axe-core@4.12.1": {
+      "integrity": "sha512-s7iGf5GaVMxEG0ENN9x+xTr7GFZCb1ZP/1uATUpCEK2X78nDB3RwbtFCo9pGAf9ru+VwoQ464DkaLEeRM08wJA=="
+    },
     "babel-plugin-transform-hook-names@1.0.2_@babel+core@7.29.0": {
       "integrity": "sha512-5gafyjyyBTTdX/tQQ0hRgu4AhNHG/hqWi0ZZmg2xvs2FgRkJXzDNKBZCyoYqgFkovfDrgM8OoKg8karoUvWeCw==",
       "dependencies": [
@@ -1157,6 +1163,11 @@
       "optionalPeers": [
         "picomatch@4.0.4"
       ]
+    },
+    "fsevents@2.3.2": {
+      "integrity": "sha512-xiqMQR4xAeHTuB9uWm+fFRcIOgKBMiOBP+eXiyT7jsgVCq1bkVygt00oASowB7EdtpOHaaPgKt812P9ab+DDKA==",
+      "os": ["darwin"],
+      "scripts": true
     },
     "fsevents@2.3.3": {
       "integrity": "sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==",
@@ -1632,6 +1643,20 @@
     "picomatch@4.0.4": {
       "integrity": "sha512-QP88BAKvMam/3NxH6vj2o21R6MjxZUAd6nlwAS/pnGvN9IVLocLHxGYIzFhg6fUQ+5th6P4dv4eW9jX3DSIj7A=="
     },
+    "playwright-core@1.55.0": {
+      "integrity": "sha512-GvZs4vU3U5ro2nZpeiwyb0zuFaqb9sUiAJuyrWpcGouD8y9/HLgGbNRjIph7zU9D3hnPaisMl9zG9CgFi/biIg==",
+      "bin": true
+    },
+    "playwright@1.55.0": {
+      "integrity": "sha512-sdCWStblvV1YU909Xqx0DhOjPZE4/5lJsIS84IfN9dAZfcl/CIZ5O8l3o0j7hPMjDvqoTF8ZUcc+i/GL5erstA==",
+      "dependencies": [
+        "playwright-core"
+      ],
+      "optionalDependencies": [
+        "fsevents@2.3.2"
+      ],
+      "bin": true
+    },
     "postcss@8.5.9": {
       "integrity": "sha512-7a70Nsot+EMX9fFU3064K/kdHWZqGVY+BADLyXc8Dfv+mTLLVl6JzJpPaCZ2kQL9gIJvKXSLMHhqdRRjwQeFtw==",
       "dependencies": [
@@ -1774,7 +1799,7 @@
         "tinyglobby"
       ],
       "optionalDependencies": [
-        "fsevents"
+        "fsevents@2.3.3"
       ],
       "bin": true
     },
@@ -1859,9 +1884,11 @@
       "npm:@lezer/highlight@^1.2.3",
       "npm:@preact/preset-vite@^2.10.5",
       "npm:@preact/signals@^2.9.0",
+      "npm:axe-core@^4.10.2",
       "npm:lz-string@^1.5.0",
       "npm:micromark-extension-gfm@3",
       "npm:micromark@^4.0.2",
+      "npm:playwright@^1.55.0",
       "npm:preact@^10.29.1",
       "npm:vite@^8.0.8"
     ]
