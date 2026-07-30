@@ -19,6 +19,7 @@ export const Icon = ({ name }: IconProps) => (
   <svg
     class="toolbar__icon"
     viewBox="0 0 256 256"
+    fill="currentColor"
     aria-hidden="true"
     focusable="false"
   >
