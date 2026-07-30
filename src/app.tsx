@@ -1,6 +1,7 @@
 import { effect, signal } from "@preact/signals"
 import "./app.css"
 import { MarkdownEditor } from "./editor.tsx"
+import { Icon } from "./icons.tsx"
 import {
   buildSearch,
   ensureDocumentInUrl,
@@ -216,15 +217,19 @@ export const App = () => {
             class="toolbar__button"
             aria-pressed={previewOpen.value}
             onClick={() => setPreview(!previewOpen.value)}
+            aria-label="Preview"
+            title="Preview"
           >
-            Preview
+            <Icon name="file-magnifying-glass" />
           </button>
           <button
             type="button"
             class="toolbar__button"
             onClick={copyShareUrl}
+            aria-label="Export"
+            title="Export"
           >
-            Export
+            <Icon name="export" />
           </button>
         </div>
         <div class="toolbar__group">
@@ -233,16 +238,20 @@ export const App = () => {
             class="toolbar__button"
             aria-pressed={theme.value === "dark"}
             onClick={() => setTheme("dark")}
+            aria-label="Dark theme"
+            title="Dark theme"
           >
-            Dark
+            <Icon name="moon" />
           </button>
           <button
             type="button"
             class="toolbar__button"
             aria-pressed={theme.value === "light"}
             onClick={() => setTheme("light")}
+            aria-label="Light theme"
+            title="Light theme"
           >
-            Light
+            <Icon name="sun" />
           </button>
         </div>
       </nav>
