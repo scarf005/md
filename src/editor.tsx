@@ -21,6 +21,7 @@ import {
 } from "@codemirror/view"
 import { useEffect, useRef } from "preact/hooks"
 import { getEditorHighlightExtensions } from "./code-highlight.ts"
+import { wrapSelection } from "./editor-commands.ts"
 import type { ThemeMode } from "./url-state.ts"
 
 type MarkdownEditorProps = {
@@ -217,6 +218,9 @@ export function MarkdownEditor(
           markdown({ base: markdownLanguage, codeLanguages: languages }),
           editorThemeCompartment.of(getEditorHighlightExtensions({ theme })),
           keymap.of([
+            { key: "`", run: wrapSelection({ opener: "`", closer: "`" }) },
+            { key: "[", run: wrapSelection({ opener: "[", closer: "]" }) },
+            { key: "(", run: wrapSelection({ opener: "(", closer: ")" }) },
             indentWithTab,
             ...markdownKeymap,
             ...defaultKeymap,
