@@ -19,3 +19,18 @@ Build production assets:
 ```sh
 $ deno task build
 ```
+
+## Checks
+
+install the prek hook and Firefox once:
+
+```sh
+$ deno task a11y:install
+$ prek install
+```
+
+run all checks manually:
+
+```sh
+$ prek run --all-files
+```

@@ -1,0 +1,25 @@
+[[repos]]
+repo = "local"
+
+[[repos.hooks]]
+id = "deno-fmt"
+name = "deno fmt"
+language = "system"
+entry = "deno fmt --check"
+files = "^(src|tests)/.*\\.(css|ts|tsx)$"
+
+[[repos.hooks]]
+id = "deno-test"
+name = "deno test"
+language = "system"
+entry = "deno test -A src"
+pass_filenames = false
+files = "^(src|tests)/.*\\.(css|ts|tsx)$"
+
+[[repos.hooks]]
+id = "a11y"
+name = "a11y contrast and screenshot"
+language = "system"
+entry = "deno task test:a11y"
+pass_filenames = false
+files = "^tests/.*\\.(ts|tsx)$"
