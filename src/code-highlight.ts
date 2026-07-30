@@ -5,7 +5,7 @@ import {
 } from "@codemirror/language"
 import { languages } from "@codemirror/language-data"
 import type { Extension } from "@codemirror/state"
-import { oneDarkHighlightStyle, oneDarkTheme } from "@codemirror/theme-one-dark"
+import { oneDarkTheme } from "@codemirror/theme-one-dark"
 import { highlightTree, tags } from "@lezer/highlight"
 import type { ThemeMode } from "./url-state.ts"
 
@@ -67,13 +67,13 @@ const lightHighlightStyle = HighlightStyle.define([
       tags.link,
       tags.special(tags.string),
     ],
-    color: "#005a65",
+    color: "#0077cc",
   },
   { tag: [tags.meta, tags.comment], color: "#5a6470" },
   { tag: tags.strong, fontWeight: "bold" },
   { tag: tags.emphasis, fontStyle: "italic" },
   { tag: tags.strikethrough, textDecoration: "line-through" },
-  { tag: tags.link, color: "#005a65", textDecoration: "underline" },
+  { tag: tags.link, color: "#0077cc", textDecoration: "underline" },
   { tag: tags.heading, fontWeight: "bold", color: "#a1262f" },
   {
     tag: [tags.atom, tags.bool, tags.special(tags.variableName)],
@@ -86,14 +86,84 @@ const lightHighlightStyle = HighlightStyle.define([
   { tag: tags.invalid, color: "#a1262f" },
 ])
 
+const darkHighlightStyle = HighlightStyle.define([
+  { tag: tags.keyword, color: "#c678dd" },
+  {
+    tag: [
+      tags.name,
+      tags.deleted,
+      tags.character,
+      tags.propertyName,
+      tags.macroName,
+    ],
+    color: "#e06c75",
+  },
+  {
+    tag: [tags.function(tags.variableName), tags.labelName],
+    color: "#61afef",
+  },
+  {
+    tag: [
+      tags.color,
+      tags.constant(tags.name),
+      tags.standard(tags.name),
+    ],
+    color: "#d19a66",
+  },
+  {
+    tag: [tags.definition(tags.name), tags.separator],
+    color: "#abb2bf",
+  },
+  {
+    tag: [
+      tags.typeName,
+      tags.className,
+      tags.number,
+      tags.changed,
+      tags.annotation,
+      tags.modifier,
+      tags.self,
+      tags.namespace,
+    ],
+    color: "#e5c07b",
+  },
+  {
+    tag: [
+      tags.operator,
+      tags.operatorKeyword,
+      tags.url,
+      tags.escape,
+      tags.regexp,
+      tags.link,
+      tags.special(tags.string),
+    ],
+    color: "#e5a642",
+  },
+  { tag: [tags.meta, tags.comment], color: "#7d8799" },
+  { tag: tags.strong, fontWeight: "bold" },
+  { tag: tags.emphasis, fontStyle: "italic" },
+  { tag: tags.strikethrough, textDecoration: "line-through" },
+  { tag: tags.link, color: "#e5a642", textDecoration: "underline" },
+  { tag: tags.heading, fontWeight: "bold", color: "#e06c75" },
+  {
+    tag: [tags.atom, tags.bool, tags.special(tags.variableName)],
+    color: "#d19a66",
+  },
+  {
+    tag: [tags.processingInstruction, tags.string, tags.inserted],
+    color: "#98c379",
+  },
+  { tag: tags.invalid, color: "#ffffff" },
+])
+
 const getHighlightStyle = ({ theme }: { theme: ThemeMode }): HighlightStyle =>
-  theme === "dark" ? oneDarkHighlightStyle : lightHighlightStyle
+  theme === "dark" ? darkHighlightStyle : lightHighlightStyle
 
 export const getEditorHighlightExtensions = (
   { theme }: { theme: ThemeMode },
 ): Extension =>
   theme === "dark"
-    ? [oneDarkTheme, syntaxHighlighting(oneDarkHighlightStyle)]
+    ? [oneDarkTheme, syntaxHighlighting(darkHighlightStyle)]
     : syntaxHighlighting(lightHighlightStyle, { fallback: true })
 
 export const highlightCode = async (

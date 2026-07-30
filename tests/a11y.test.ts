@@ -119,6 +119,18 @@ Deno.test("main default page has accessible contrast and a full-page screenshot"
     })
     await page.goto(baseUrl, { waitUntil: "networkidle" })
     await page.locator(".preview-pane__body").waitFor()
+
+    const lightLinkColors = await page.locator(".cm-md-list").evaluateAll(
+      (elements) =>
+        elements.map((element) => {
+          const highlightedText = element.querySelector("span") ?? element
+          return getComputedStyle(highlightedText).color
+        }),
+    )
+
+    assert(lightLinkColors.length > 0)
+    assert(lightLinkColors.every((color) => color === "rgb(0, 119, 204)"))
+
     await page.screenshot({
       path: `${screenshotDirectory}/main-default.png`,
       fullPage: true,
@@ -128,6 +140,17 @@ Deno.test("main default page has accessible contrast and a full-page screenshot"
 
     await page.goto(`${baseUrl}/?p=1&t=d`, { waitUntil: "networkidle" })
     await page.locator(".preview-pane__body").waitFor()
+
+    const darkLinkColors = await page.locator(".cm-md-list").evaluateAll(
+      (elements) =>
+        elements.map((element) => {
+          const highlightedText = element.querySelector("span") ?? element
+          return getComputedStyle(highlightedText).color
+        }),
+    )
+
+    assert(darkLinkColors.length > 0)
+    assert(darkLinkColors.every((color) => color === "rgb(229, 166, 66)"))
     assertNoContrastViolations(await runAxe(page))
 
     const icons = await page.locator(".toolbar__icon").evaluateAll((elements) =>
