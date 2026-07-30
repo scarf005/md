@@ -22,4 +22,4 @@ name = "a11y contrast and screenshot"
 language = "system"
 entry = "deno task test:a11y"
 pass_filenames = false
-files = "^tests/.*\\.(ts|tsx)$"
+files = "^(src|tests)/.*\\.(css|ts|tsx)$"
