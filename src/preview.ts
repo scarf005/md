@@ -9,47 +9,44 @@ const getCodeLanguageName = (classList: DOMTokenList) =>
     ?.slice("language-".length) ?? null
 
 const enableTaskListCheckboxes = (doc: Document) => {
-  Array.from(doc.querySelectorAll<HTMLInputElement>(
-    "li input[type=checkbox][disabled]",
-  ))
-    .forEach((input, index) => {
+  Array.from(doc.querySelectorAll<HTMLInputElement>("li input[type=checkbox][disabled]")).forEach(
+    (input, index) => {
       input.removeAttribute("disabled")
       input.dataset.taskIndex = String(index)
       input.parentElement?.setAttribute("data-task-list-item", "true")
       input.closest("ul, ol")?.setAttribute("data-task-list", "true")
-    })
+    },
+  )
 }
 
-const highlightCodeBlocks = async (
-  { html, theme }: { html: string; theme: ThemeMode },
-) => {
+const highlightCodeBlocks = async ({ html, theme }: { html: string; theme: ThemeMode }) => {
   const doc = new DOMParser().parseFromString(html, "text/html")
   const blocks = Array.from(doc.querySelectorAll("pre > code"))
 
-  await Promise.all(blocks.map(async (block) => {
-    const languageName = getCodeLanguageName(block.classList)
+  await Promise.all(
+    blocks.map(async (block) => {
+      const languageName = getCodeLanguageName(block.classList)
 
-    if (!languageName) return
+      if (!languageName) return
 
-    const highlighted = await highlightSourceCode({
-      source: block.textContent ?? "",
-      languageName,
-      theme,
-    })
+      const highlighted = await highlightSourceCode({
+        source: block.textContent ?? "",
+        languageName,
+        theme,
+      })
 
-    if (!highlighted) return
+      if (!highlighted) return
 
-    block.innerHTML = highlighted
-  }))
+      block.innerHTML = highlighted
+    }),
+  )
 
   enableTaskListCheckboxes(doc)
 
   return doc.body.innerHTML
 }
 
-export const renderMarkdown = async (
-  { source, theme }: { source: string; theme: ThemeMode },
-) =>
+export const renderMarkdown = async ({ source, theme }: { source: string; theme: ThemeMode }) =>
   highlightCodeBlocks({
     html: micromark(source, {
       extensions: [gfm()],

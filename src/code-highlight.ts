@@ -1,8 +1,4 @@
-import {
-  HighlightStyle,
-  LanguageDescription,
-  syntaxHighlighting,
-} from "@codemirror/language"
+import { HighlightStyle, LanguageDescription, syntaxHighlighting } from "@codemirror/language"
 import { languages } from "@codemirror/language-data"
 import type { Extension } from "@codemirror/state"
 import { oneDarkTheme } from "@codemirror/theme-one-dark"
@@ -19,13 +15,7 @@ const escapeHtml = (value: string) =>
 const lightHighlightStyle = HighlightStyle.define([
   { tag: tags.keyword, color: "#8c2f8c" },
   {
-    tag: [
-      tags.name,
-      tags.deleted,
-      tags.character,
-      tags.propertyName,
-      tags.macroName,
-    ],
+    tag: [tags.name, tags.deleted, tags.character, tags.propertyName, tags.macroName],
     color: "#a1262f",
   },
   {
@@ -33,11 +23,7 @@ const lightHighlightStyle = HighlightStyle.define([
     color: "#005cc5",
   },
   {
-    tag: [
-      tags.color,
-      tags.constant(tags.name),
-      tags.standard(tags.name),
-    ],
+    tag: [tags.color, tags.constant(tags.name), tags.standard(tags.name)],
     color: "#8a4b00",
   },
   {
@@ -89,13 +75,7 @@ const lightHighlightStyle = HighlightStyle.define([
 const darkHighlightStyle = HighlightStyle.define([
   { tag: tags.keyword, color: "#c678dd" },
   {
-    tag: [
-      tags.name,
-      tags.deleted,
-      tags.character,
-      tags.propertyName,
-      tags.macroName,
-    ],
+    tag: [tags.name, tags.deleted, tags.character, tags.propertyName, tags.macroName],
     color: "#e06c75",
   },
   {
@@ -103,11 +83,7 @@ const darkHighlightStyle = HighlightStyle.define([
     color: "#61afef",
   },
   {
-    tag: [
-      tags.color,
-      tags.constant(tags.name),
-      tags.standard(tags.name),
-    ],
+    tag: [tags.color, tags.constant(tags.name), tags.standard(tags.name)],
     color: "#d19a66",
   },
   {
@@ -159,24 +135,21 @@ const darkHighlightStyle = HighlightStyle.define([
 const getHighlightStyle = ({ theme }: { theme: ThemeMode }): HighlightStyle =>
   theme === "dark" ? darkHighlightStyle : lightHighlightStyle
 
-export const getEditorHighlightExtensions = (
-  { theme }: { theme: ThemeMode },
-): Extension =>
+export const getEditorHighlightExtensions = ({ theme }: { theme: ThemeMode }): Extension =>
   theme === "dark"
     ? [oneDarkTheme, syntaxHighlighting(darkHighlightStyle)]
     : syntaxHighlighting(lightHighlightStyle, { fallback: true })
 
-export const highlightCode = async (
-  {
-    source,
-    languageName,
-    theme,
-  }: { source: string; languageName: string; theme: ThemeMode },
-) => {
-  const language = LanguageDescription.matchLanguageName(
-    languages,
-    languageName,
-  )
+export const highlightCode = async ({
+  source,
+  languageName,
+  theme,
+}: {
+  source: string
+  languageName: string
+  theme: ThemeMode
+}) => {
+  const language = LanguageDescription.matchLanguageName(languages, languageName)
 
   if (!language) return null
 
@@ -191,9 +164,7 @@ export const highlightCode = async (
       html += escapeHtml(source.slice(offset, from))
     }
 
-    html += `<span class="${classes}">${
-      escapeHtml(source.slice(from, to))
-    }</span>`
+    html += `<span class="${classes}">${escapeHtml(source.slice(from, to))}</span>`
     offset = to
   })
 

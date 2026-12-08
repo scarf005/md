@@ -1,17 +1,14 @@
-/// <reference lib="deno.ns" />
-
-import { assertEquals } from "jsr:@std/assert@1/equals"
+import { assertEquals } from "@std/assert"
+import { test } from "vite-plus/test"
 import { EditorSelection, EditorState } from "@codemirror/state"
 import { createWrapSelectionTransaction } from "./editor-commands.ts"
 
-for (
-  const { opener, closer } of [
-    { opener: "`", closer: "`" },
-    { opener: "[", closer: "]" },
-    { opener: "(", closer: ")" },
-  ]
-) {
-  Deno.test(`wraps selected text with ${opener}${closer}`, () => {
+for (const { opener, closer } of [
+  { opener: "`", closer: "`" },
+  { opener: "[", closer: "]" },
+  { opener: "(", closer: ")" },
+]) {
+  test(`wraps selected text with ${opener}${closer}`, () => {
     const state = EditorState.create({
       doc: "hello",
       selection: EditorSelection.range(0, 5),
@@ -32,7 +29,7 @@ for (
   })
 }
 
-Deno.test("does not wrap an empty selection", () => {
+test("does not wrap an empty selection", () => {
   const state = EditorState.create({
     doc: "hello",
     selection: EditorSelection.cursor(2),

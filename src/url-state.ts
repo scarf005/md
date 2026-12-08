@@ -1,8 +1,5 @@
-import {
-  compressToEncodedURIComponent,
-  decompressFromEncodedURIComponent,
-} from "lz-string"
-import CHEATSHEET_DOCUMENT from "./index.md?raw" with { type: "text" }
+import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from "lz-string"
+import CHEATSHEET_DOCUMENT from "./index.md?raw"
 export type ThemeMode = "dark" | "light"
 
 export interface UrlState {
@@ -28,7 +25,7 @@ export function readUrlState(search: string): UrlState {
   const params = new URLSearchParams(search)
   const compressedDoc = params.get("d")
   const doc = compressedDoc
-    ? decompressFromEncodedURIComponent(compressedDoc) ?? DEFAULT_STATE.doc
+    ? (decompressFromEncodedURIComponent(compressedDoc) ?? DEFAULT_STATE.doc)
     : CHEATSHEET_DOCUMENT
 
   return {
