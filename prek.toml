@@ -2,17 +2,18 @@
 repo = "local"
 
 [[repos.hooks]]
-id = "deno-fmt"
-name = "deno fmt"
+id = "vp-check"
+name = "vp check"
 language = "system"
-entry = "deno fmt --check"
+entry = "pnpm exec vp check"
+pass_filenames = false
 files = "^(src|tests)/.*\\.(css|ts|tsx)$"
 
 [[repos.hooks]]
-id = "deno-test"
-name = "deno test"
+id = "vp-test"
+name = "vp test"
 language = "system"
-entry = "deno test -A src"
+entry = "pnpm test"
 pass_filenames = false
 files = "^(src|tests)/.*\\.(css|ts|tsx)$"
 
@@ -20,6 +21,6 @@ files = "^(src|tests)/.*\\.(css|ts|tsx)$"
 id = "a11y"
 name = "a11y contrast and screenshot"
 language = "system"
-entry = "deno task test:a11y"
+entry = "pnpm test:a11y"
 pass_filenames = false
 files = "^(src|tests)/.*\\.(css|ts|tsx)$"

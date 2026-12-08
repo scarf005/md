@@ -1,13 +1,10 @@
-/// <reference lib="deno.ns" />
+// @vitest-environment jsdom
 
-import { assertEquals } from "jsr:@std/assert@1/equals"
-import { DOMParser as DenoDOMParser } from "https://deno.land/x/deno_dom@v0.1.45/deno-dom-wasm.ts"
-
-globalThis.DOMParser = DenoDOMParser as unknown as typeof globalThis.DOMParser
-
+import { assertEquals } from "@std/assert"
+import { test } from "vite-plus/test"
 import { renderMarkdown } from "./preview.ts"
 
-Deno.test("renderMarkdown correctly indexes all GFM checkboxes including nested ones", async () => {
+test("renderMarkdown correctly indexes all GFM checkboxes including nested ones", async () => {
   const source = `- [ ] aaa
 - [ ] bbb
 

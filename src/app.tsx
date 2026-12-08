@@ -2,18 +2,12 @@ import { effect, signal } from "@preact/signals"
 import "./app.css"
 import { MarkdownEditor } from "./editor.tsx"
 import { Icon } from "./icons.tsx"
-import {
-  buildSearch,
-  ensureDocumentInUrl,
-  readUrlState,
-  type ThemeMode,
-} from "./url-state.ts"
+import { buildSearch, ensureDocumentInUrl, readUrlState, type ThemeMode } from "./url-state.ts"
 
 const redirectedSearch = ensureDocumentInUrl(globalThis.location.search)
 
 if (redirectedSearch) {
-  const nextUrl =
-    `${globalThis.location.pathname}${redirectedSearch}${globalThis.location.hash}`
+  const nextUrl = `${globalThis.location.pathname}${redirectedSearch}${globalThis.location.hash}`
   globalThis.history.replaceState(globalThis.history.state, "", nextUrl)
 }
 
@@ -24,16 +18,13 @@ export const previewText = signal(initialState.doc)
 const editorExternalValue = signal(initialState.doc)
 const previewHtml = signal("")
 const previewRenderer = signal<
-  ((options: {
-    source: string
-    theme: ThemeMode
-  }) => Promise<string>) | null
+  ((options: { source: string; theme: ThemeMode }) => Promise<string>) | null
 >(null)
 let previewImportPromise: Promise<void> | null = null
 let previewRenderToken = 0
 
 let currentDocument = initialState.doc
-let writeTimer: number | undefined
+let writeTimer: ReturnType<typeof setTimeout> | undefined
 
 const syncUrl = () => {
   const search = buildSearch({
@@ -42,8 +33,7 @@ const syncUrl = () => {
     theme: theme.value,
   })
 
-  const nextUrl =
-    `${globalThis.location.pathname}${search}${globalThis.location.hash}`
+  const nextUrl = `${globalThis.location.pathname}${search}${globalThis.location.hash}`
 
   globalThis.history.replaceState(globalThis.history.state, "", nextUrl)
 }
@@ -73,12 +63,13 @@ const setPreview = (nextPreview: boolean) => {
   }
 }
 
-const applyDocumentChange = (
-  { nextDocument, syncEditor = false }: {
-    nextDocument: string
-    syncEditor?: boolean
-  },
-) => {
+const applyDocumentChange = ({
+  nextDocument,
+  syncEditor = false,
+}: {
+  nextDocument: string
+  syncEditor?: boolean
+}) => {
   if (nextDocument === currentDocument) return
 
   currentDocument = nextDocument
@@ -129,8 +120,7 @@ const copyShareUrl = async () => {
     preview: previewOpen.value,
     theme: theme.value,
   })
-  const nextUrl =
-    `${globalThis.location.origin}${globalThis.location.pathname}${search}${globalThis.location.hash}`
+  const nextUrl = `${globalThis.location.origin}${globalThis.location.pathname}${search}${globalThis.location.hash}`
 
   await globalThis.navigator.clipboard.writeText(nextUrl)
 }
@@ -141,7 +131,10 @@ effect(() => {
 })
 
 effect(() => {
+  // Reading the values subscribes this effect to both signals.
+  // oxlint-disable-next-line no-unused-expressions
   previewOpen.value
+  // oxlint-disable-next-line no-unused-expressions
   theme.value
 
   scheduleUrlSync()

@@ -28,28 +28,24 @@ export const createWrapSelectionTransaction = ({
         to: range.to,
         insert: `${opener}${selected}${closer}`,
       },
-      range: EditorSelection.range(
-        range.from + opener.length,
-        range.to + opener.length,
-      ),
+      range: EditorSelection.range(range.from + opener.length, range.to + opener.length),
     }
   })
 
   return hasSelection ? transaction : null
 }
 
-export const wrapSelection = ({ opener, closer }: WrapSelectionOptions) =>
-(
-  view: EditorView,
-) => {
-  const transaction = createWrapSelectionTransaction({
-    state: view.state,
-    opener,
-    closer,
-  })
+export const wrapSelection =
+  ({ opener, closer }: WrapSelectionOptions) =>
+  (view: EditorView) => {
+    const transaction = createWrapSelectionTransaction({
+      state: view.state,
+      opener,
+      closer,
+    })
 
-  if (!transaction) return false
+    if (!transaction) return false
 
-  view.dispatch(transaction)
-  return true
-}
+    view.dispatch(transaction)
+    return true
+  }

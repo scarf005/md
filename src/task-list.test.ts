@@ -1,9 +1,8 @@
-/// <reference lib="deno.ns" />
-
-import { assertEquals } from "jsr:@std/assert@1/equals"
+import { assertEquals } from "@std/assert"
+import { test } from "vite-plus/test"
 import { toggleTaskAtIndex } from "./task-list.ts"
 
-Deno.test("toggleTaskAtIndex checks an unchecked task", () => {
+test("toggleTaskAtIndex checks an unchecked task", () => {
   assertEquals(
     toggleTaskAtIndex({
       source: "- [ ] first\n- [x] second\n",
@@ -13,7 +12,7 @@ Deno.test("toggleTaskAtIndex checks an unchecked task", () => {
   )
 })
 
-Deno.test("toggleTaskAtIndex unchecks a checked task", () => {
+test("toggleTaskAtIndex unchecks a checked task", () => {
   assertEquals(
     toggleTaskAtIndex({
       source: "- [ ] first\n- [x] second\n",
@@ -23,7 +22,7 @@ Deno.test("toggleTaskAtIndex unchecks a checked task", () => {
   )
 })
 
-Deno.test("toggleTaskAtIndex supports ordered task lists", () => {
+test("toggleTaskAtIndex supports ordered task lists", () => {
   assertEquals(
     toggleTaskAtIndex({
       source: "1. [ ] first\n2. [ ] second\n",
@@ -33,7 +32,7 @@ Deno.test("toggleTaskAtIndex supports ordered task lists", () => {
   )
 })
 
-Deno.test("toggleTaskAtIndex ignores fenced code task markers", () => {
+test("toggleTaskAtIndex ignores fenced code task markers", () => {
   assertEquals(
     toggleTaskAtIndex({
       source: "```\n- [ ] code\n```\n\n- [ ] real\n",
@@ -43,7 +42,7 @@ Deno.test("toggleTaskAtIndex ignores fenced code task markers", () => {
   )
 })
 
-Deno.test("toggleTaskAtIndex leaves unknown indexes unchanged", () => {
+test("toggleTaskAtIndex leaves unknown indexes unchanged", () => {
   const source = "- [ ] first\n"
 
   assertEquals(toggleTaskAtIndex({ source, index: 9 }), source)

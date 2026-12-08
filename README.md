@@ -4,12 +4,13 @@ md is a minimalistic markdown editor.
 
 ## Run
 
-[Deno v2.0.0 or later required.](https://docs.deno.com/runtime/getting_started/installation/).
+Node.js and pnpm required.
 
-Start a dev server:
+Install dependencies and start a dev server:
 
 ```sh
-$ deno task dev
+$ pnpm install
+$ pnpm dev
 ```
 
 ## Deploy
@@ -17,7 +18,7 @@ $ deno task dev
 Build production assets:
 
 ```sh
-$ deno task build
+$ pnpm build
 ```
 
 ## Checks
@@ -25,7 +26,7 @@ $ deno task build
 install the prek hook and Firefox once:
 
 ```sh
-$ deno task a11y:install
+$ pnpm a11y:install
 $ prek install
 ```
 

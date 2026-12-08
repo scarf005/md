@@ -130,9 +130,7 @@
 }
 
 .editor-host .cm-scroller {
-  font-family:
-    ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono",
-    monospace;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
   font-synthesis: weight style;
   line-height: 1.65;
 }

@@ -1,24 +1,9 @@
-import {
-  defaultKeymap,
-  history,
-  historyKeymap,
-  indentWithTab,
-} from "@codemirror/commands"
-import {
-  markdown,
-  markdownKeymap,
-  markdownLanguage,
-} from "@codemirror/lang-markdown"
+import { defaultKeymap, history, historyKeymap, indentWithTab } from "@codemirror/commands"
+import { markdown, markdownKeymap, markdownLanguage } from "@codemirror/lang-markdown"
 import { languages } from "@codemirror/language-data"
 import { syntaxTree } from "@codemirror/language"
 import { Compartment, EditorState, RangeSetBuilder } from "@codemirror/state"
-import {
-  Decoration,
-  EditorView,
-  keymap,
-  ViewPlugin,
-  type ViewUpdate,
-} from "@codemirror/view"
+import { Decoration, EditorView, keymap, ViewPlugin, type ViewUpdate } from "@codemirror/view"
 import { useEffect, useRef } from "preact/hooks"
 import { getEditorHighlightExtensions } from "./code-highlight.ts"
 import { wrapSelection } from "./editor-commands.ts"
@@ -34,10 +19,8 @@ type MarkdownEditorProps = {
 const strongMark = Decoration.mark({ class: "cm-md-strong" })
 const emphasisMark = Decoration.mark({ class: "cm-md-emphasis" })
 const codeMark = Decoration.mark({ class: "cm-md-code" })
-const headingMarks = Array.from(
-  { length: 6 },
-  (_, index) =>
-    Decoration.mark({ class: `cm-md-heading cm-md-heading-${index + 1}` }),
+const headingMarks = Array.from({ length: 6 }, (_, index) =>
+  Decoration.mark({ class: `cm-md-heading cm-md-heading-${index + 1}` }),
 )
 const linkMark = Decoration.mark({ class: "cm-md-link" })
 const quoteMark = Decoration.mark({ class: "cm-md-quote" })
@@ -67,10 +50,7 @@ function resolveFullNodeRange(
   return validator.test(raw) ? { from, to: from + raw.length } : null
 }
 
-function resolveLinkRange(
-  raw: string,
-  from: number,
-): { from: number; to: number } | null {
+function resolveLinkRange(raw: string, from: number): { from: number; to: number } | null {
   const match = /^\[([^\]\n]+)\]\(([^\s)]+[^)]*)\)$/.exec(raw)
 
   if (!match) {
@@ -122,25 +102,13 @@ function buildDecorations(view: EditorView) {
         let mark: Decoration | null = null
 
         if (node.name === "StrongEmphasis") {
-          range = resolveFullNodeRange(
-            raw,
-            node.from,
-            /^(\*\*|__)([\s\S]+)\1$/,
-          )
+          range = resolveFullNodeRange(raw, node.from, /^(\*\*|__)([\s\S]+)\1$/)
           mark = strongMark
         } else if (node.name === "Emphasis") {
-          range = resolveFullNodeRange(
-            raw,
-            node.from,
-            /^(\*|_)([\s\S]+)\1$/,
-          )
+          range = resolveFullNodeRange(raw, node.from, /^(\*|_)([\s\S]+)\1$/)
           mark = emphasisMark
         } else if (node.name === "InlineCode") {
-          range = resolveFullNodeRange(
-            raw,
-            node.from,
-            /^(`+)([\s\S]+)\1$/,
-          )
+          range = resolveFullNodeRange(raw, node.from, /^(`+)([\s\S]+)\1$/)
           mark = codeMark
         } else if (node.name.startsWith("ATXHeading")) {
           const match = /^(#{1,6})\s+(.+)$/.exec(raw)
@@ -159,11 +127,7 @@ function buildDecorations(view: EditorView) {
           range = resolveBlockRange(raw, node.from, /^>\s+([^\n]+)$/)
           mark = quoteMark
         } else if (node.name === "ListItem") {
-          range = resolveBlockRange(
-            raw,
-            node.from,
-            /^(?:[-+*]|\d+[.)])\s+([^\n]+)$/,
-          )
+          range = resolveBlockRange(raw, node.from, /^(?:[-+*]|\d+[.)])\s+([^\n]+)$/)
           mark = listMark
         }
 
@@ -195,9 +159,12 @@ const markdownDecorations = ViewPlugin.fromClass(MarkdownDecorations, {
   decorations: (plugin: MarkdownDecorations) => plugin.decorations,
 })
 
-export function MarkdownEditor(
-  { initialValue, externalValue, onDocumentChange, theme }: MarkdownEditorProps,
-) {
+export function MarkdownEditor({
+  initialValue,
+  externalValue,
+  onDocumentChange,
+  theme,
+}: MarkdownEditorProps) {
   const hostRef = useRef<HTMLDivElement | null>(null)
   const onDocumentChangeRef = useRef(onDocumentChange)
   const viewRef = useRef<EditorView | null>(null)
@@ -268,9 +235,7 @@ export function MarkdownEditor(
     if (!viewRef.current) return
 
     viewRef.current.dispatch({
-      effects: editorThemeCompartment.reconfigure(
-        getEditorHighlightExtensions({ theme }),
-      ),
+      effects: editorThemeCompartment.reconfigure(getEditorHighlightExtensions({ theme })),
     })
   }, [theme])
 
